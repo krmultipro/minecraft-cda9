@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 cd -- "$(dirname -- "$0")"
-image=minecraft-cda-bureau:0.8.0
+image=minecraft-cda-bureau:0.8.1
 nom="minecraft-cda-macos-$(id -u)"
 export PATH="$PATH:$HOME/.docker/bin:/Applications/Docker.app/Contents/Resources/bin"
 
@@ -71,4 +71,4 @@ trap 'exit 143' TERM HUP
 
 ouvrir_jeu "$id_jeu"
 echo "Garde ce terminal ouvert. Pour finir, choisis Quitter le jeu dans Minecraft."
-docker exec --user abc "$id_jeu" bash /usr/local/bin/minecraft-suivi
+docker exec --user abc "$id_jeu" bash /usr/local/bin/minecraft-session --suivre

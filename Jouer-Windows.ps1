@@ -100,7 +100,7 @@ if (Get-Command wsl.exe -ErrorAction SilentlyContinue) {
 }
 
 Write-Host 'Minecraft va démarrer dans ton navigateur. Garde ce terminal ouvert pendant la partie.'
-$image = 'minecraft-cda-bureau:0.8.0'
+$image = 'minecraft-cda-bureau:0.8.1'
 cmd.exe /d /c "docker.exe image inspect ${image} >nul 2>&1"
 if ($LASTEXITCODE -ne 0) {
     docker.exe build --platform linux/amd64 -t $image (Join-Path $PSScriptRoot 'macos')
@@ -110,7 +110,7 @@ $idJeu = docker.exe run --platform linux/amd64 -d --rm --name $nom -p 127.0.0.1:
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 try {
     Ouvrir-Bureau $idJeu
-    docker.exe exec --user abc $idJeu bash /usr/local/bin/minecraft-suivi
+    docker.exe exec --user abc $idJeu bash /usr/local/bin/minecraft-session --suivre
     $codeJeu = $LASTEXITCODE
 } finally {
     $null = docker.exe stop $idJeu

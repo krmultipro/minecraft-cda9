@@ -32,6 +32,8 @@ Double-clique sur **Jouer à Minecraft - Windows.cmd**, saisis ton pseudo et cli
 
 Si tu vois `execvpe(bash) failed` avec une ancienne copie, ferme la fenêtre, extrais le nouveau ZIP dans un nouveau dossier et ouvre le lanceur de cette copie. Docker Desktop en mode conteneurs Linux suffit pour le mode navigateur, sans installer Ubuntu.
 
+Si Docker affiche `"/suivre.sh": not found`, télécharge le [ZIP du client à jour](https://github.com/krmultipro/minecraft-cda9/archive/refs/heads/main.zip). Choisis **Extraire tout** dans un nouveau dossier, puis ouvre le lanceur Windows de ce dossier. Le lanceur retrouve tes mondes dans le volume Docker existant.
+
 ### Sur Mac
 
 Copie le dossier complet sur le Mac, puis double-clique sur **Jouer à Minecraft - Mac.app** dans le Finder. Choisis ton pseudo et garde le Terminal ouvert. Le jeu tourne dans Docker et son bureau s’ouvre dans le navigateur à une adresse locale. Clique dans le jeu pour lui donner le clavier et la souris. Si la copie USB a perdu les droits d’exécution, ouvre un terminal dans le dossier extrait et lance une fois `chmod +x "Jouer à Minecraft - Mac.app/Contents/MacOS/jouer" Jouer-Mac.command`.

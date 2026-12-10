@@ -9,7 +9,6 @@ RUN curl -fsSL --retry 3 -o /tmp/portablemc.tar.gz \
     && portablemc --version \
     && rm /tmp/portablemc.tar.gz
 
-COPY suivre.sh /usr/local/bin/minecraft-suivi
 COPY session.sh /usr/local/bin/minecraft-session
 RUN chmod 755 /usr/local/bin/minecraft-session \
     && printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Minecraft' \
