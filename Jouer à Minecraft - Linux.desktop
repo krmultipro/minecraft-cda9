@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Jouer à Minecraft - Linux
+Exec=bash -c "exec bash \\"\\$(dirname \\"\\$1\\")/lancer.sh\\"" minecraft %k
+Icon=applications-games
+Terminal=true
+Categories=Game;
